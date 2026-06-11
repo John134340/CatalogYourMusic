@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRACTURE — 음악 추천 & 검색</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="accent-block accent-block--1"></div>
+  <div class="accent-block accent-block--2"></div>
+
+  <header class="header">
+    <div class="header__tag">POST-MODERN / DADA</div>
+    <h1 class="header__title">
+      <span class="title-fragment">FRAC</span><span class="title-fragment title-fragment--shift">TURE</span>
+    </h1>
+    <p class="header__subtitle">장르와 분위기로 음악을 발견하고, iTunes에서 직접 검색하세요.</p>
+  </header>
+
+  <main class="main">
+    <!-- 검색 섹션 -->
+    <section class="section section--search" aria-labelledby="search-heading">
+      <div class="section__label">01 / SEARCH</div>
+      <h2 id="search-heading" class="section__title">음악 검색</h2>
+
+      <form class="search-form" id="searchForm">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-form__input"
+          placeholder="아티스트명 또는 곡명 입력..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn btn--primary">검색</button>
+      </form>
+
+      <div id="searchStatus" class="status" aria-live="polite"></div>
+      <div id="searchResults" class="card-grid"></div>
+    </section>
+
+    <!-- 추천 섹션 -->
+    <section class="section section--recommend" aria-labelledby="recommend-heading">
+      <div class="section__label">02 / RECOMMEND</div>
+      <h2 id="recommend-heading" class="section__title">맞춤 추천</h2>
+
+      <div class="recommend-controls">
+        <div class="control-group">
+          <label for="genreSelect" class="control-group__label">장르</label>
+          <select id="genreSelect" class="control-group__select">
+            <option value="">장르 선택</option>
+            <option value="록">록</option>
+            <option value="메탈">메탈</option>
+            <option value="재즈">재즈</option>
+            <option value="클래식">클래식</option>
+            <option value="전자음악">전자음악</option>
+            <option value="힙합">힙합</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="moodSelect" class="control-group__label">분위기</label>
+          <select id="moodSelect" class="control-group__select">
+            <option value="">분위기 선택</option>
+            <option value="서정적인">서정적인</option>
+            <option value="몽환적인">몽환적인</option>
+            <option value="애절한">애절한</option>
+            <option value="감성적인">감성적인</option>
+            <option value="잔잔한">잔잔한</option>
+            <option value="차분한">차분한</option>
+            <option value="아련한">아련한</option>
+            <option value="쓸쓸한">쓸쓸한</option>
+            <option value="청량한">청량한</option>
+            <option value="경쾌한">경쾌한</option>
+            <option value="흥겨운">흥겨운</option>
+            <option value="그루브한">그루브한</option>
+            <option value="활기찬">활기찬</option>
+            <option value="강렬한">강렬한</option>
+            <option value="웅장한">웅장한</option>
+            <option value="폭발적인">폭발적인</option>
+            <option value="다이내믹한">다이내믹한</option>
+            <option value="비장한">비장한</option>
+            <option value="레트로한">레트로한</option>
+            <option value="트렌디한">트렌디한</option>
+            <option value="어쿠스틱한">어쿠스틱한</option>
+            <option value="우울한">우울한</option>
+            <option value="몽글몽글한">몽글몽글한</option>
+            <option value="키치한">키치한</option>
+            <option value="다크한">다크한</option>
+            <option value="세련된">세련된</option>
+            <option value="시크한">시크한</option>
+            <option value="끈적한">끈적한</option>
+            <option value="유쾌한">유쾌한</option>
+            <option value="감미로운">감미로운</option>
+          </select>
+        </div>
+
+        <button type="button" id="recommendBtn" class="btn btn--accent">추천 시작</button>
+      </div>
+
+      <div id="recommendStatus" class="status" aria-live="polite"></div>
+      <div id="recommendResults" class="card-grid"></div>
+    </section>
+
+    <!-- 저장 목록 -->
+    <section class="section section--saved" aria-labelledby="saved-heading">
+      <div class="section__label">03 / SAVED</div>
+      <h2 id="saved-heading" class="section__title">저장 목록 <span id="savedCount" class="saved-count">0</span></h2>
+      <div id="savedList" class="saved-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>FRACTURE — HTML / CSS / JS</span>
+    <span class="footer__divider">|</span>
+    <span>iTunes Search API</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
